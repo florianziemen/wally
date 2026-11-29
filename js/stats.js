@@ -135,3 +135,38 @@ export function calendar(totals, now) {
 export function dayEmoji(seconds, best) {
   return seconds > 0 && seconds === best ? BEST_EMOJI : tierEmoji(seconds);
 }
+
+/** Average daily exercise, in seconds, that makes Wally full size. */
+export const FULL_SIZE_SECONDS = 20 * 60;
+/** Wally's size with no exercise, as a share of full size. */
+export const MIN_SIZE = 0.4;
+/** Days averaged for Wally's size. */
+export const SIZE_DAYS = 7;
+
+/**
+ * Wally's size (MIN_SIZE..1) from the average daily exercise over the last
+ * SIZE_DAYS days; FULL_SIZE_SECONDS a day or more is full size. Today only
+ * helps: the week ending yesterday counts when it is better, so he does not
+ * shrink overnight. Days before the first workout count as full days, so a
+ * new user starts with a full-size Wally who settles over the first week.
+ * @param {import('./log.js').Session[]} log
+ * @param {Date} now
+ */
+export function wallySize(log, now) {
+  const totals = totalsByDay(log);
+  const first = [...totals.keys()].sort()[0];
+  /** @param {Date} d */
+  const seconds = (d) => {
+    const key = dayKey(d);
+    return first === undefined || key < first ? FULL_SIZE_SECONDS : (totals.get(key)?.seconds ?? 0);
+  };
+  /** @param {Date} end */
+  const average = (end) => {
+    let sum = 0;
+    for (let i = 0; i < SIZE_DAYS; i++) sum += seconds(addDays(end, -i));
+    return sum / SIZE_DAYS;
+  };
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const best = Math.max(average(today), average(addDays(today, -1)));
+  return MIN_SIZE + (1 - MIN_SIZE) * Math.min(1, best / FULL_SIZE_SECONDS);
+}

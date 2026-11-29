@@ -14,7 +14,7 @@ has no tracking and keeps your data on your device.
   seconds and a halfway signal; music from other apps keeps playing
 - Keeps the screen on during a workout
 - Workout log with a 6-week calendar, weekly streak and minutes trained
-- Wally the wallaby cheers you on and fights zombies with gear you earn
+- Wally the wallaby cheers you on, grows with your last week of exercise and fights zombies with gear you earn
   by exercising every day
 - Light and dark mode
 

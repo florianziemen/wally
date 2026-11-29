@@ -34,7 +34,7 @@ js/format.js            Duration and count formatting (pure)
 js/settings.js          Settings limits, defaults, sanitizing, workout length (pure)
 js/groups.js            Exercise groups: validation, editor parsing, notes (pure)
 js/log.js               Sessions, backup format, parse and merge (pure)
-js/stats.js             Day totals, week/streak/minutes, calendar, emoji tiers (pure)
+js/stats.js             Day totals, week/streak/minutes, calendar, emoji tiers, Wally's size (pure)
 js/workout.js           Phase list builder and the Workout engine (pure, clock injected)
 js/fight.js             Wally vs zombies: gear earned and lost from the log (pure)
 js/motivation.js        Wallaby greeting and post-workout cheer messages (pure, rng injected)
@@ -231,6 +231,13 @@ Wallaby
   `TALK_MIN_SECONDS` (10) get nothing. He hides when work starts.
 - When a logged workout ends, Wally cheers on the finish screen (`cheer()`).
   Nothing is shown if no round was completed.
+- Wally's size follows the last 7 days (`wallySize()` in `js/stats.js`):
+  `MIN_SIZE` (40%) with no exercise, full size at an average of
+  `FULL_SIZE_SECONDS` (20 min) a day or more, linear in between. The week
+  ending yesterday counts when it is better, so he doesn't shrink before
+  today's workout. Days before the first workout count as full days, so new
+  users start with a full-size Wally. `showWally()` sets it as `--size` on
+  `.wb-fig` (CSS `scale`, anchored at his feet); he grows on the finish screen.
 - Messages come from fixed sets in `js/motivation.js` (`GREETINGS`,
   `CHEERS`, `PERSONAL_GREETINGS`, `PERSONAL_CHEERS`, `PEP_TALKS`). Each situation has at
   least 3 equivalent lines and one is picked at random; lines that need

@@ -22,7 +22,17 @@ import {
   toBackup,
 } from '../js/log.js';
 import { DEFAULTS, clampField, parseFieldInput, sanitizeSettings, workoutSeconds } from '../js/settings.js';
-import { calendar, dayEmoji, dayKey, startOfWeek, summary, tierEmoji, totalsByDay } from '../js/stats.js';
+import {
+  MIN_SIZE,
+  calendar,
+  dayEmoji,
+  dayKey,
+  startOfWeek,
+  summary,
+  tierEmoji,
+  totalsByDay,
+  wallySize,
+} from '../js/stats.js';
 import { Workout, buildPhases, nextLine, progressLine } from '../js/workout.js';
 
 const settings = (over = {}) => ({ ...DEFAULTS, ...over });
@@ -319,6 +329,43 @@ describe('stats', () => {
     const log = [session(new Date(2026, 9, 6, 9)), session(new Date(2026, 8, 29, 9))];
     assert.equal(summary(log, now).streak, 2);
     assert.equal(summary([], now).streak, 0);
+  });
+
+  describe('wallySize', () => {
+    // session(date, 40) is 20 minutes of work
+    const days = (n, from = 0, rounds = 40) =>
+      Array.from({ length: n }, (_, i) => session(new Date(2026, 9, 18 - from - i, 9), rounds));
+
+    it('is full size for a new user', () => {
+      assert.equal(wallySize([], now), 1);
+    });
+
+    it('is full size at 20 minutes a day', () => {
+      assert.equal(wallySize(days(7), now), 1);
+      assert.equal(wallySize(days(7, 0, 80), now), 1); // capped
+    });
+
+    it('shrinks to the minimum without exercise', () => {
+      assert.equal(wallySize(days(1, 20), now), MIN_SIZE);
+    });
+
+    it('scales with the average over the last week', () => {
+      // 10 minutes a day for a week, plus older history
+      const size = wallySize([...days(7, 0, 20), ...days(3, 10)], now);
+      assert.equal(size, MIN_SIZE + (1 - MIN_SIZE) * 0.5);
+    });
+
+    it('does not shrink before today’s workout', () => {
+      // the last 7 days up to yesterday, nothing yet today
+      assert.equal(wallySize(days(7, 1), now), 1);
+    });
+
+    it('counts days before the first workout as full days', () => {
+      // first workout two days ago, nothing since: 6 of 7 full days up to yesterday
+      const size = wallySize(days(1, 2), now);
+      assert.ok(Math.abs(size - (MIN_SIZE + (1 - MIN_SIZE) * (6 / 7))) < 1e-9, String(size));
+      assert.equal(wallySize(days(1, 0, 4), now), 1); // first day ever
+    });
   });
 
   it('builds a 6-week calendar ending this week', () => {

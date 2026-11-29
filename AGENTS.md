@@ -165,6 +165,11 @@ Settings and groups
 - Selecting a group sets rounds to its number of exercises and applies its
   timing (work, rest, sets, setRest). Work intervals are labeled with the
   name of `exercises[(round - 1) % length]`, starting over in each set.
+- Steppers: a tap steps once; holding + or − repeats (after `HOLD_DELAY_MS`,
+  faster after `FAST_AFTER` steps, in `js/ui/settings-view.js`). The value
+  between them is a text input: tapping it lets you type a number, applied
+  on Enter or blur via `parseFieldInput()` (seconds, "2m", "1:30"; clamped
+  to `LIMITS`, junk is ignored). Escape restores the old value.
 - The group editor uses one exercise per line in a textarea, with an
   optional description after a colon. Saving stores the current timing
   from the steppers (shown in the editor). Deleting a group takes two taps.

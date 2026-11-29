@@ -72,3 +72,26 @@ export function workoutSeconds(s) {
   const between = s.setRest > 0 ? s.setRest : s.rest;
   return s.sets * perSet + (s.sets - 1) * between;
 }
+
+/** @type {ReadonlySet<NumericField>} */
+const COUNT_FIELDS = new Set(['rounds', 'sets']);
+
+/**
+ * Parse a typed value for a field and clamp it into range. Counts take a whole
+ * number; times take seconds ("90", "90s"), minutes ("2m", "1.5m") or both
+ * ("1:30", "1m30s"). Returns null when the text can't be read.
+ * @param {NumericField} field
+ * @param {string} text
+ * @returns {number|null}
+ */
+export function parseFieldInput(field, text) {
+  const t = text.trim().toLowerCase().replace(',', '.');
+  if (COUNT_FIELDS.has(field)) return /^\d+$/.test(t) ? clampField(field, Number(t)) : null;
+  if (t === 'none') return clampField(field, 0);
+  let m;
+  let sec = null;
+  if ((m = /^(\d+)\s*s?$/.exec(t))) sec = Number(m[1]);
+  else if ((m = /^(\d+(?:\.\d+)?)\s*m(?:in)?$/.exec(t))) sec = Number(m[1]) * 60;
+  else if ((m = /^(\d+)\s*(?::|m(?:in)?)\s*(\d{1,2})\s*s?$/.exec(t))) sec = Number(m[1]) * 60 + Number(m[2]);
+  return sec == null ? null : clampField(field, sec);
+}

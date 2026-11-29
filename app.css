@@ -173,11 +173,29 @@ textarea:focus-visible {
   font-size: 1.3rem;
   line-height: 1;
 }
-.stepper output {
-  min-width: 64px;
-  text-align: center;
+.stepper button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.stepper .val {
+  width: 64px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--line);
+  background: transparent;
+  color: inherit;
+  /* 16px or more keeps iOS from zooming in on focus */
+  font: inherit;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.stepper .val:focus {
+  outline: none;
+  border-bottom: 2px solid currentColor;
 }
 .presets {
   display: flex;

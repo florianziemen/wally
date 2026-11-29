@@ -1,8 +1,50 @@
 // Start button, steppers, presets and the sound toggle.
 
 import { breakLength, clock, short } from '../format.js';
-import { workoutSeconds } from '../settings.js';
+import { parseFieldInput, workoutSeconds } from '../settings.js';
 import { byId } from './dom.js';
+
+/** @typedef {import('../settings.js').NumericField} NumericField */
+
+/** Hold a stepper this long before it starts repeating. */
+const HOLD_DELAY_MS = 400;
+/** Repeat interval while held, and the faster one after FAST_AFTER steps. */
+const REPEAT_MS = 150;
+const FAST_REPEAT_MS = 50;
+const FAST_AFTER = 8;
+
+/**
+ * A tap runs step once; holding the button runs it repeatedly, faster after a
+ * few steps. The click that follows a hold is swallowed so it doesn't add one more.
+ * @param {HTMLButtonElement} button
+ * @param {() => void} step
+ */
+function holdRepeat(button, step) {
+  /** @type {ReturnType<typeof setTimeout>|undefined} */
+  let timer;
+  let held = false;
+  let count = 0;
+  const stop = () => clearTimeout(timer);
+  const repeat = () => {
+    held = true;
+    step();
+    count += 1;
+    timer = setTimeout(repeat, count > FAST_AFTER ? FAST_REPEAT_MS : REPEAT_MS);
+  };
+  button.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    stop();
+    held = false;
+    count = 0;
+    timer = setTimeout(repeat, HOLD_DELAY_MS);
+  });
+  for (const type of ['pointerup', 'pointercancel', 'pointerleave']) button.addEventListener(type, stop);
+  button.addEventListener('click', () => {
+    if (held) held = false;
+    else step();
+  });
+  button.addEventListener('contextmenu', (e) => e.preventDefault());
+}
 
 /** @param {import('../store.js').Store} store */
 export function initSettingsView(store) {
@@ -10,10 +52,32 @@ export function initSettingsView(store) {
 
   for (const b of document.querySelectorAll('.stepper button')) {
     const btn = /** @type {HTMLButtonElement} */ (b);
-    const field = /** @type {import('../settings.js').NumericField} */ (btn.dataset.f);
+    const field = /** @type {NumericField} */ (btn.dataset.f);
     const delta = Number(btn.dataset.d);
-    btn.addEventListener('click', () => {
-      store.updateSettings({ [field]: store.state.settings[field] + delta });
+    holdRepeat(btn, () => store.updateSettings({ [field]: store.state.settings[field] + delta }));
+  }
+
+  /** @type {HTMLInputElement[]} */
+  const inputs = [...document.querySelectorAll('.stepper input.val')].map(
+    (i) => /** @type {HTMLInputElement} */ (i),
+  );
+  for (const input of inputs) {
+    const field = /** @type {NumericField} */ (input.dataset.f);
+    input.addEventListener('focus', () => {
+      input.value = String(store.state.settings[field]);
+      input.select();
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') input.blur();
+      if (e.key === 'Escape') {
+        input.value = String(store.state.settings[field]);
+        input.blur();
+      }
+    });
+    input.addEventListener('blur', () => {
+      const value = parseFieldInput(field, input.value);
+      if (value != null && value !== store.state.settings[field]) store.updateSettings({ [field]: value });
+      else render();
     });
   }
 
@@ -31,11 +95,19 @@ export function initSettingsView(store) {
     const multi = s.sets > 1;
     const group = store.currentGroup();
 
-    byId('o-work').textContent = short(s.work);
-    byId('o-rest').textContent = s.rest ? short(s.rest) : 'none';
-    byId('o-rounds').textContent = String(s.rounds);
-    byId('o-sets').textContent = String(s.sets);
-    byId('o-setRest').textContent = s.setRest ? breakLength(s.setRest) : 'none';
+    /** @type {Record<NumericField, string>} */
+    const shown = {
+      work: short(s.work),
+      rest: s.rest ? short(s.rest) : 'none',
+      rounds: String(s.rounds),
+      sets: String(s.sets),
+      setRest: s.setRest ? breakLength(s.setRest) : 'none',
+    };
+    // Leave a field alone while it is being typed in.
+    for (const input of inputs) {
+      if (input !== document.activeElement)
+        input.value = shown[/** @type {NumericField} */ (input.dataset.f)];
+    }
     byId('breakRow').classList.toggle('dim', !multi);
 
     const big = byId('startBig');

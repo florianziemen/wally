@@ -5,6 +5,7 @@ import { newId } from '../groups.js';
 import { createSession } from '../log.js';
 import { cheer, pepTalk } from '../motivation.js';
 import { activeSeason } from '../seasons.js';
+import { wallySize } from '../stats.js';
 import { Workout, buildPhases, nextLine, phaseTitle, progressLine } from '../workout.js';
 import { byId, el, showWally, twoTap } from './dom.js';
 
@@ -56,7 +57,7 @@ export function initTimerView(store, feedback, now = () => performance.now()) {
     plan = store.state.settings;
     group = store.currentGroup();
     workout = new Workout(buildPhases(plan, group), now());
-    showWally(wallaby, false, activeSeason(new Date())?.outfit);
+    showWally(wallaby, false, activeSeason(new Date())?.outfit, wallySize(store.state.log, new Date()));
     mainBtn.textContent = 'Pause';
     endBtn.hidden = false;
     talk(pepTalk(workout.phase, plan));
@@ -149,6 +150,8 @@ export function initTimerView(store, feedback, now = () => performance.now()) {
     const session = createSession({ settings: plan, group, completed, at, id: newId() });
     const saved = store.addSession(session);
     setMode('prep done');
+    // He grows on the finish screen when this workout counts.
+    showWally(wallaby, false, activeSeason(at)?.outfit, wallySize(store.state.log, at));
     talk(cheer({ full }, store.state.log, at));
     phaseEl.textContent = full ? 'Done' : 'Ended';
     nextEl.textContent =

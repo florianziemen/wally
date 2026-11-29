@@ -1,7 +1,7 @@
 // Wally service worker: keeps the app usable offline.
 // Serves files from the cache first, then quietly fetches fresh copies,
 // so an update you upload appears on the next launch after it's fetched.
-const CACHE = 'wally-v6';
+const CACHE = 'wally-v7';
 const FILES = [
   './',
   './index.html',
@@ -47,7 +47,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(FILES))
+      // Bypass the HTTP cache so a new version never mixes in stale files.
+      .then((cache) => cache.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
@@ -66,7 +67,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
   // Fetch a fresh copy in the background and store it for next time.
-  const fresh = fetch(req)
+  // By URL: a navigation Request can't be copied with new options.
+  const fresh = fetch(req.url, { cache: 'no-cache' })
     .then((res) => {
       if (!res || !res.ok) return res;
       const copy = res.clone();

@@ -64,9 +64,11 @@ export function twoTap(button, armedText, onConfirm) {
  * @param {HTMLElement} box  element holding the .wb-fig with both images
  * @param {boolean} zombie
  * @param {string} [outfit]  name of a file in outfits/, without .svg
+ * @param {number} [size]  share of full size (wallySize() in js/stats.js)
  */
-export function showWally(box, zombie, outfit) {
+export function showWally(box, zombie, outfit, size = 1) {
   box.classList.toggle('zombie', zombie);
+  /** @type {HTMLElement} */ (box.querySelector('.wb-fig')).style.setProperty('--size', String(size));
   const img = /** @type {HTMLImageElement} */ (box.querySelector('img'));
   img.src = zombie ? 'zombie.svg' : 'wallaby.svg';
   img.width = zombie ? 244 : 220;

@@ -2,6 +2,7 @@
 
 import { MAX_LEVEL, TRAITS, fightLine, fightState } from '../fight.js';
 import { activeSeason } from '../seasons.js';
+import { wallySize } from '../stats.js';
 import { byId, el, showWally } from './dom.js';
 
 /**
@@ -15,7 +16,7 @@ export function initFightView(store, now = () => new Date()) {
 
   function render() {
     const state = fightState(store.state.log, now());
-    showWally(box, state.zombie, activeSeason(now())?.outfit);
+    showWally(box, state.zombie, activeSeason(now())?.outfit, wallySize(store.state.log, now()));
     slots.replaceChildren(
       ...TRAITS.map((t, i) => {
         const has = i < state.traits.length;

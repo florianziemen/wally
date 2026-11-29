@@ -472,6 +472,10 @@ textarea {
 .wb-fig {
   position: relative;
   flex: none;
+  /* --size: wallySize() in js/stats.js, set by showWally() */
+  scale: var(--size, 1);
+  transform-origin: 50% 100%;
+  transition: scale 0.8s ease-out;
 }
 .wb-fig img {
   display: block;
@@ -759,5 +763,8 @@ textarea {
   .wallaby .wb-fig,
   .bubble {
     animation: none;
+  }
+  .wb-fig {
+    transition: none;
   }
 }

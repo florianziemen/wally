@@ -21,7 +21,7 @@ import {
   sanitizeSession,
   toBackup,
 } from '../js/log.js';
-import { DEFAULTS, clampField, sanitizeSettings, workoutSeconds } from '../js/settings.js';
+import { DEFAULTS, clampField, parseFieldInput, sanitizeSettings, workoutSeconds } from '../js/settings.js';
 import { calendar, dayEmoji, dayKey, startOfWeek, summary, tierEmoji, totalsByDay } from '../js/stats.js';
 import { Workout, buildPhases, nextLine, progressLine } from '../js/workout.js';
 
@@ -55,6 +55,28 @@ describe('settings', () => {
     const s = sanitizeSettings({ work: 1, rest: 999, rounds: 7.6, sets: 0, setRest: -5 }, []);
     assert.deepEqual([s.work, s.rest, s.rounds, s.sets, s.setRest], [5, 300, 8, 1, 0]);
     assert.equal(clampField('rounds', 51), 50);
+  });
+
+  it('parses typed values', () => {
+    assert.equal(parseFieldInput('work', '90'), 90);
+    assert.equal(parseFieldInput('work', ' 45s '), 45);
+    assert.equal(parseFieldInput('work', '1:30'), 90);
+    assert.equal(parseFieldInput('work', '2m'), 120);
+    assert.equal(parseFieldInput('work', '1,5 min'), 90);
+    assert.equal(parseFieldInput('setRest', '1m30s'), 90);
+    assert.equal(parseFieldInput('rest', 'none'), 0);
+    assert.equal(parseFieldInput('rounds', '12'), 12);
+  });
+
+  it('clamps typed values and rejects junk', () => {
+    assert.equal(parseFieldInput('work', '1000'), 300);
+    assert.equal(parseFieldInput('work', '0'), 5);
+    assert.equal(parseFieldInput('sets', '99'), 10);
+    for (const bad of ['', 'abc', '-5', '1:2:3', '1.5', '2m']) {
+      assert.equal(parseFieldInput('rounds', bad), null, bad);
+    }
+    assert.equal(parseFieldInput('work', 'abc'), null);
+    assert.equal(parseFieldInput('work', '-30'), null);
   });
 
   it('keeps sound and only known groups', () => {

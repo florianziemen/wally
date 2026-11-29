@@ -118,39 +118,80 @@
           <span>Work</span>
           <div class="stepper">
             <button data-f="work" data-d="-5" aria-label="Less work time">−</button
-            ><output id="o-work"></output
-            ><button data-f="work" data-d="5" aria-label="More work time">+</button>
+            ><input
+              id="o-work"
+              class="val"
+              data-f="work"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
+              autocomplete="off"
+              aria-label="Work time in seconds"
+            /><button data-f="work" data-d="5" aria-label="More work time">+</button>
           </div>
         </div>
         <div class="row">
           <span>Rest</span>
           <div class="stepper">
             <button data-f="rest" data-d="-5" aria-label="Less rest time">−</button
-            ><output id="o-rest"></output
-            ><button data-f="rest" data-d="5" aria-label="More rest time">+</button>
+            ><input
+              id="o-rest"
+              class="val"
+              data-f="rest"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
+              autocomplete="off"
+              aria-label="Rest time in seconds"
+            /><button data-f="rest" data-d="5" aria-label="More rest time">+</button>
           </div>
         </div>
         <div class="row">
           <span>Rounds per set</span>
           <div class="stepper">
             <button data-f="rounds" data-d="-1" aria-label="Fewer rounds">−</button
-            ><output id="o-rounds"></output
-            ><button data-f="rounds" data-d="1" aria-label="More rounds">+</button>
+            ><input
+              id="o-rounds"
+              class="val"
+              data-f="rounds"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
+              autocomplete="off"
+              aria-label="Rounds per set"
+            /><button data-f="rounds" data-d="1" aria-label="More rounds">+</button>
           </div>
         </div>
         <div class="row">
           <span>Sets</span>
           <div class="stepper">
-            <button data-f="sets" data-d="-1" aria-label="Fewer sets">−</button><output id="o-sets"></output
-            ><button data-f="sets" data-d="1" aria-label="More sets">+</button>
+            <button data-f="sets" data-d="-1" aria-label="Fewer sets">−</button
+            ><input
+              id="o-sets"
+              class="val"
+              data-f="sets"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
+              autocomplete="off"
+              aria-label="Sets"
+            /><button data-f="sets" data-d="1" aria-label="More sets">+</button>
           </div>
         </div>
         <div class="row" id="breakRow">
           <span>Break between sets</span>
           <div class="stepper">
             <button data-f="setRest" data-d="-15" aria-label="Shorter break">−</button
-            ><output id="o-setRest"></output
-            ><button data-f="setRest" data-d="15" aria-label="Longer break">+</button>
+            ><input
+              id="o-setRest"
+              class="val"
+              data-f="setRest"
+              type="text"
+              inputmode="numeric"
+              enterkeyhint="done"
+              autocomplete="off"
+              aria-label="Break between sets in seconds"
+            /><button data-f="setRest" data-d="15" aria-label="Longer break">+</button>
           </div>
         </div>
       </div>

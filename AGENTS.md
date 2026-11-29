@@ -58,6 +58,7 @@ outfits/*.svg           Seasonal overlays drawn on top of Wally, same 220x296 co
 docs/social-preview.svg GitHub social preview source (uses wallaby.svg, zombie.svg)
 docs/social-preview.png Rendered preview, 1280x640: repo settings and og:image in index.html
 package.json            Scripts only (test, check, lint, format, serve)
+tools/serve.py          Dev server: http.server with Cache-Control: no-cache
 eslint.config.js        Lint rules (no plugins, runs via npx)
 .prettierrc.json        Formatting
 LICENSE                 MIT
@@ -101,7 +102,9 @@ Render PNGs from the SVGs (e.g. headless Chrome `--screenshot`) and keep both.
   `npm test` fails if it is out of sync with `js/`.
 - Users see updates on the second launch after a deploy, because the
   service worker serves the cached copy first and refreshes it in the
-  background.
+  background. Its fetches bypass the HTTP cache (`cache: 'reload'` on
+  install, `'no-cache'` on refresh): ES modules that mix old and new
+  versions fail to import and the whole app stops.
 - On iOS, a home-screen app has its own storage, separate from Safari.
 
 ## Data model (localStorage)

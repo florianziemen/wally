@@ -14,6 +14,7 @@ const browser = Object.fromEntries(
     'self',
     'caches',
     'fetch',
+    'Request',
     'Response',
     'URL',
   ].map((name) => [name, 'readonly']),

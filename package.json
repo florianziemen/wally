@@ -10,6 +10,6 @@
     "lint": "npx --yes eslint@9 .",
     "format": "npx --yes prettier@3 --write .",
     "format:check": "npx --yes prettier@3 --check .",
-    "serve": "python3 -m http.server 8000"
+    "serve": "python3 tools/serve.py 8000"
   }
 }

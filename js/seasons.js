@@ -55,6 +55,22 @@ function easterWeekend(now) {
   return diff >= -2 && diff <= 1;
 }
 
+/**
+ * First Sunday of Advent: the fourth Sunday before Christmas Day.
+ * @param {number} year
+ * @returns {Date} local midnight, between 27 Nov and 3 Dec
+ */
+export function firstAdvent(year) {
+  const christmas = new Date(year, 11, 25);
+  return new Date(year, 11, 25 - (christmas.getDay() || 7) - 21);
+}
+
+/** First Advent to Christmas Day, both inclusive. @param {Date} now */
+function advent(now) {
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return day >= firstAdvent(now.getFullYear()) && dayNumber(now) <= 1225;
+}
+
 /** @type {readonly Season[]} */
 export const SEASONS = Object.freeze([
   {
@@ -149,7 +165,7 @@ export const SEASONS = Object.freeze([
   },
   {
     key: 'christmas',
-    active: between(1220, 1225),
+    active: advent,
     outfit: 'santa-hat',
     greetings: [
       'Christmas back home means the beach. Here, a workout will do.',

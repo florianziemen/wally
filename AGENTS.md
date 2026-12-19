@@ -258,7 +258,7 @@ Seasons
   mostly from Wally's Australian point of view (seasons are flipped for him):
   New Year (1–7 Jan), Mardi Gras (14 Feb–7 Mar), Easter (Good Friday to
   Easter Monday, computed), Pride (June), magpie swooping season
-  (September), Halloween (24–31 Oct), Christmas (20–25 Dec) and the
+  (September), Halloween (24–31 Oct), Christmas (first Sunday of Advent to 25 Dec, computed) and the
   Boxing Day Test (26–30 Dec). Ranges never overlap (a test checks this).
 - `activeSeason(now)` adds the season's lines as one more situation in
   `greeting()` and `cheer()` (`WEIGHTS.*.seasonal`). Pep talks stay unchanged.

@@ -55,6 +55,22 @@ function easterWeekend(now) {
   return diff >= -2 && diff <= 1;
 }
 
+/**
+ * First Sunday of Advent: the fourth Sunday before Christmas Day.
+ * @param {number} year
+ * @returns {Date} local midnight, between 27 Nov and 3 Dec
+ */
+export function firstAdvent(year) {
+  const christmas = new Date(year, 11, 25);
+  return new Date(year, 11, 25 - (christmas.getDay() || 7) - 21);
+}
+
+/** First Sunday of Advent to 23 Dec, both inclusive. @param {Date} now */
+function advent(now) {
+  const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return day >= firstAdvent(now.getFullYear()) && dayNumber(now) <= 1223;
+}
+
 /** @type {readonly Season[]} */
 export const SEASONS = Object.freeze([
   {
@@ -148,8 +164,24 @@ export const SEASONS = Object.freeze([
     ],
   },
   {
+    key: 'advent',
+    active: advent,
+    outfit: 'advent-wreath',
+    greetings: [
+      'Advent back home is summer. The wreath candles melt by lunchtime.',
+      'One door on the calendar, one workout. Fair trade.',
+      'Christmas is coming. Let’s make room for the pudding early.',
+      'Counting down the days. Counting up the rounds.',
+    ],
+    cheers: [
+      'Another door opened. Behind it: a fitter you.',
+      'Better than the chocolate in the calendar.',
+      'That’s one more candle’s worth of work. Lovely.',
+    ],
+  },
+  {
     key: 'christmas',
-    active: between(1220, 1225),
+    active: between(1224, 1225),
     outfit: 'santa-hat',
     greetings: [
       'Christmas back home means the beach. Here, a workout will do.',

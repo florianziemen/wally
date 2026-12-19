@@ -1,7 +1,7 @@
 // Wally service worker: keeps the app usable offline.
 // Serves files from the cache first, then quietly fetches fresh copies,
 // so an update you upload appears on the next launch after it's fetched.
-const CACHE = 'wally-v7';
+const CACHE = 'wally-v8';
 const FILES = [
   './',
   './index.html',
@@ -34,6 +34,7 @@ const FILES = [
   './apple-touch-icon.png',
   './wallaby.svg',
   './zombie.svg',
+  './outfits/advent-wreath.svg',
   './outfits/cricket.svg',
   './outfits/easter-eggs.svg',
   './outfits/helmet.svg',

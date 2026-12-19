@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { SEASONS, activeSeason, easterSunday } from '../js/seasons.js';
+import { SEASONS, activeSeason, easterSunday, firstAdvent } from '../js/seasons.js';
 
 const day = (y, m, d, h = 12) => new Date(y, m - 1, d, h);
 const key = (y, m, d, h) => activeSeason(day(y, m, d, h))?.key;
@@ -21,6 +21,25 @@ describe('seasons', () => {
     assert.equal(key(2026, 4, 3, 0), 'easter');
     assert.equal(key(2026, 4, 6, 23), 'easter');
     assert.equal(key(2026, 4, 7), undefined);
+  });
+
+  it('finds the first Sunday of Advent', () => {
+    assert.deepEqual(firstAdvent(2025), new Date(2025, 10, 30));
+    assert.deepEqual(firstAdvent(2026), new Date(2026, 10, 29));
+    assert.deepEqual(firstAdvent(2027), new Date(2027, 10, 28));
+    assert.deepEqual(firstAdvent(2022), new Date(2022, 10, 27));
+    assert.deepEqual(firstAdvent(2024), new Date(2024, 11, 1));
+    assert.deepEqual(firstAdvent(2023), new Date(2023, 11, 3));
+  });
+
+  it('runs Advent from its first Sunday to 23 Dec, then Christmas', () => {
+    assert.equal(key(2026, 11, 28, 23), undefined);
+    assert.equal(key(2026, 11, 29, 0), 'advent');
+    assert.equal(key(2026, 12, 23, 23), 'advent');
+    assert.equal(key(2026, 12, 24, 0), 'christmas');
+    assert.equal(key(2026, 12, 25, 23), 'christmas');
+    assert.equal(key(2023, 12, 2), undefined);
+    assert.equal(key(2023, 12, 3, 0), 'advent');
   });
 
   it('starts and ends on the right local days', () => {

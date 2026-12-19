@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 296" width="220" height="296">
+  <!-- Advent: wreath with four lit candles by the feet. Same coordinates as wallaby.svg. -->
+  <g stroke="#2E2219" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path
+      d="M2 280 C2 268 42 268 42 280 C42 292 2 292 2 280 Z M12 279 C12 284 32 284 32 279 C32 274 12 274 12 279 Z"
+      fill="#2E7D32"
+      fill-rule="evenodd"
+    />
+    <rect x="14" y="262" width="5" height="13" rx="1" fill="#D7263D" />
+    <rect x="25" y="262" width="5" height="13" rx="1" fill="#D7263D" />
+    <rect x="6" y="268" width="5" height="14" rx="1" fill="#D7263D" />
+    <rect x="33" y="268" width="5" height="14" rx="1" fill="#D7263D" />
+    <circle cx="4" cy="284" r="1.8" fill="#D7263D" stroke="none" />
+    <circle cx="22" cy="289" r="1.8" fill="#D7263D" stroke="none" />
+    <circle cx="40" cy="284" r="1.8" fill="#D7263D" stroke="none" />
+    <path d="M16.5 261 C14 257 16 254 16.5 251 C18 254 19 257 16.5 261 Z" fill="#F3B23A" stroke-width="2" />
+    <path d="M27.5 261 C25 257 27 254 27.5 251 C29 254 30 257 27.5 261 Z" fill="#F3B23A" stroke-width="2" />
+    <path d="M8.5 267 C6 263 8 260 8.5 257 C10 260 11 263 8.5 267 Z" fill="#F3B23A" stroke-width="2" />
+    <path d="M35.5 267 C33 263 35 260 35.5 257 C37 260 38 263 35.5 267 Z" fill="#F3B23A" stroke-width="2" />
+  </g>
+</svg>

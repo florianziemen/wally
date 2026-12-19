@@ -34,6 +34,7 @@ const FILES = [
   './apple-touch-icon.png',
   './wallaby.svg',
   './zombie.svg',
+  './outfits/advent-wreath.svg',
   './outfits/cricket.svg',
   './outfits/easter-eggs.svg',
   './outfits/helmet.svg',

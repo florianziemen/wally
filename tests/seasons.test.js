@@ -32,12 +32,14 @@ describe('seasons', () => {
     assert.deepEqual(firstAdvent(2023), new Date(2023, 11, 3));
   });
 
-  it('runs Christmas from the first Sunday of Advent to Christmas Day', () => {
+  it('runs Advent from its first Sunday to 23 Dec, then Christmas', () => {
     assert.equal(key(2026, 11, 28, 23), undefined);
-    assert.equal(key(2026, 11, 29, 0), 'christmas');
+    assert.equal(key(2026, 11, 29, 0), 'advent');
+    assert.equal(key(2026, 12, 23, 23), 'advent');
+    assert.equal(key(2026, 12, 24, 0), 'christmas');
     assert.equal(key(2026, 12, 25, 23), 'christmas');
     assert.equal(key(2023, 12, 2), undefined);
-    assert.equal(key(2023, 12, 3, 0), 'christmas');
+    assert.equal(key(2023, 12, 3, 0), 'advent');
   });
 
   it('starts and ends on the right local days', () => {
